@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GT Shop</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+
+<body>
+
+    <!-- Фоновый дизайн -->
+    <div class="background">
+        <div class="background-shape shape-one"></div>
+        <div class="background-shape shape-two"></div>
+    </div>
+
+    <!-- Основное приложение -->
+    <main class="app">
+
+        <!-- Верхняя панель -->
+        <header class="header">
+
+            <div class="logo">
+                <span>GT</span> SHOP
+            </div>
+
+            <button class="support" onclick="openSupport()">
+                <img src="support.png" alt="Поддержка">
+            </button>
+
+        </header>
+
+        <!-- Профиль пользователя -->
+        <section class="profile">
+
+            <div class="avatar-wrapper">
+                <img
+                    id="avatar"
+                    src="default-avatar.png"
+                    alt="Аватар"
+                >
+            </div>
+
+            <div class="profile-info">
+
+                <p class="profile-label">
+                    Ваш профиль
+                </p>
+
+                <h2 id="username">
+                    Загрузка...
+                </h2>
+
+                <div class="online">
+                    <span class="online-dot"></span>
+                    Онлайн
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Каталог -->
+        <section class="catalog">
+
+            <div class="catalog-header">
+
+                <h2>
+                    Доступные аккаунты
+                </h2>
+
+                <button
+                    class="all-products"
+                    onclick="showAllProducts()"
+                >
+                    Все товары
+                    <span>›</span>
+                </button>
+
+            </div>
+
+            <!-- Сюда JavaScript добавит товары -->
+            <div class="products" id="products"></div>
+
+        </section>
+
+        <!-- Нижняя навигация -->
+        <nav class="bottom-nav">
+
+            <button class="nav-button active" onclick="openHome()">
+
+                <span class="nav-icon">⌂</span>
+
+                <span>Главная</span>
+
+            </button>
+
+            <button class="nav-button" onclick="openCart()">
+
+                <span class="nav-icon">🛒</span>
+
+                <span>Корзина</span>
+
+            </button>
+
+            <button class="nav-button" onclick="openHistory()">
+
+                <span class="nav-icon">◷</span>
+
+                <span>История</span>
+
+            </button>
+
+        </nav>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
