@@ -1,0 +1,564 @@
+
+/* =========================
+   ОСНОВНЫЕ НАСТРОЙКИ
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #100207;
+    color: #f5e9ed;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    color: inherit;
+}
+
+/* =========================
+   ФОНОВЫЙ ДИЗАЙН
+========================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 15%,
+            #41091c 0%,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 90% 50%,
+            #300616 0%,
+            transparent 60%
+        ),
+        linear-gradient(
+            145deg,
+            #18040b,
+            #090205
+        );
+}
+
+.background-shape {
+    position: absolute;
+
+    border: 1px solid rgba(135, 20, 55, 0.35);
+
+    box-shadow:
+        inset 0 0 50px rgba(110, 10, 40, 0.12),
+        0 0 30px rgba(120, 10, 40, 0.05);
+
+    pointer-events: none;
+}
+
+.shape-one {
+    width: 900px;
+    height: 500px;
+
+    top: -230px;
+    left: -300px;
+
+    border-radius: 50%;
+
+    transform: rotate(35deg);
+}
+
+.shape-two {
+    width: 1000px;
+    height: 600px;
+
+    top: -150px;
+    left: -200px;
+
+    border-radius: 45%;
+
+    transform: rotate(35deg);
+}
+
+/* =========================
+   ОСНОВНОЙ КОНТЕЙНЕР
+========================= */
+
+.app {
+    width: 100%;
+    max-width: 600px;
+
+    margin: 0 auto;
+
+    padding: 25px 20px 120px;
+
+    position: relative;
+}
+
+/* =========================
+   ВЕРХНЯЯ ПАНЕЛЬ
+========================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+    font-style: italic;
+
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #d11b49;
+
+    text-shadow:
+        0 0 20px rgba(209, 27, 73, 0.3);
+}
+
+.support {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        145deg,
+        rgba(60, 10, 28, 0.8),
+        rgba(25, 5, 13, 0.8)
+    );
+
+    border: 1px solid #701630;
+    border-radius: 17px;
+
+    transition: 0.2s;
+}
+
+.support:hover {
+    border-color: #d11b49;
+
+    box-shadow:
+        0 0 20px rgba(209, 27, 73, 0.2);
+}
+
+.support img {
+    width: 28px;
+    height: 28px;
+
+    object-fit: contain;
+}
+
+/* =========================
+   ПРОФИЛЬ
+========================= */
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    margin-top: 35px;
+    padding: 18px;
+
+    background: linear-gradient(
+        120deg,
+        rgba(53, 9, 25, 0.7),
+        rgba(20, 4, 10, 0.5)
+    );
+
+    border: 1px solid rgba(120, 20, 50, 0.45);
+
+    border-radius: 22px;
+
+    backdrop-filter: blur(10px);
+}
+
+.avatar-wrapper {
+    width: 75px;
+    height: 75px;
+
+    border-radius: 50%;
+    padding: 3px;
+
+    background: linear-gradient(
+        135deg,
+        #e52b59,
+        #5b0b27
+    );
+
+    box-shadow:
+        0 0 20px rgba(180, 20, 60, 0.2);
+}
+
+.avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 3px solid #19050c;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.profile-label {
+    color: #a88b96;
+    font-size: 12px;
+}
+
+.profile-info h2 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.online {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 12px;
+    color: #a88b96;
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #d51b49;
+
+    box-shadow:
+        0 0 10px rgba(213, 27, 73, 0.5);
+}
+
+/* =========================
+   КАТАЛОГ
+========================= */
+
+.catalog {
+    margin-top: 40px;
+}
+
+.catalog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.catalog-header h2 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.all-products {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    white-space: nowrap;
+
+    padding: 12px 15px;
+
+    background: rgba(45, 8, 21, 0.8);
+
+    border: 1px solid #68152e;
+    border-radius: 20px;
+
+    color: #cdb3bd;
+    font-size: 12px;
+
+    transition: 0.2s;
+}
+
+.all-products:hover {
+    border-color: #d11b49;
+}
+
+.all-products span {
+    font-size: 20px;
+}
+
+/* =========================
+   КАРТОЧКИ ТОВАРОВ
+========================= */
+
+.products {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.product {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 16px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(44, 8, 21, 0.88),
+        rgba(17, 3, 9, 0.88)
+    );
+
+    border: 1px solid rgba(105, 20, 45, 0.55);
+
+    border-radius: 23px;
+
+    box-shadow:
+        inset 0 0 30px rgba(100, 10, 35, 0.05),
+        0 10px 30px rgba(0, 0, 0, 0.15);
+
+    transition:
+        transform 0.2s,
+        border-color 0.2s;
+}
+
+.product:hover {
+    transform: translateY(-2px);
+
+    border-color: rgba(190, 25, 65, 0.7);
+}
+
+.flag-wrapper {
+    width: 65px;
+    height: 65px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(65, 10, 30, 0.45);
+
+    border: 1px solid rgba(100, 20, 45, 0.35);
+
+    border-radius: 17px;
+}
+
+.flag {
+    font-size: 37px;
+}
+
+.product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.product-info h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.product-info p {
+    font-size: 12px;
+    color: #a88b96;
+
+    margin-top: 5px;
+}
+
+.stock {
+    color: #d51b49;
+}
+
+.product-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    gap: 12px;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.buy-button {
+    padding: 11px 18px;
+
+    background: linear-gradient(
+        135deg,
+        #c91b47,
+        #760c2c
+    );
+
+    border: 1px solid #d62a55;
+
+    border-radius: 15px;
+
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+
+    box-shadow:
+        0 0 15px rgba(170, 15, 55, 0.15);
+
+    transition: 0.2s;
+}
+
+.buy-button:hover {
+    filter: brightness(1.2);
+}
+
+.buy-button:disabled {
+    background: #2b171f;
+    border-color: #38202a;
+
+    color: #755c66;
+
+    box-shadow: none;
+
+    cursor: not-allowed;
+}
+
+/* =========================
+   НИЖНЯЯ НАВИГАЦИЯ
+========================= */
+
+.bottom-nav {
+    position: fixed;
+
+    left: 50%;
+    bottom: 15px;
+
+    transform: translateX(-50%);
+
+    width: calc(100% - 30px);
+    max-width: 560px;
+
+    display: flex;
+    justify-content: space-around;
+
+    padding: 15px 5px;
+
+    background: rgba(23, 4, 12, 0.92);
+
+    border: 1px solid #5a142d;
+
+    border-radius: 24px;
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.3);
+
+    z-index: 10;
+}
+
+.nav-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    padding: 3px 15px;
+
+    background: transparent;
+    border: none;
+
+    color: #8e7480;
+
+    font-size: 12px;
+
+    transition: 0.2s;
+}
+
+.nav-icon {
+    font-size: 24px;
+}
+
+.nav-button.active {
+    color: #e52b59;
+}
+
+.nav-button:hover {
+    color: #e52b59;
+}
+
+/* =========================
+   АДАПТАЦИЯ ПОД ТЕЛЕФОН
+========================= */
+
+@media (max-width: 400px) {
+
+    .app {
+        padding: 20px 12px 115px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    .catalog-header h2 {
+        font-size: 17px;
+    }
+
+    .all-products {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .product {
+        gap: 8px;
+        padding: 12px 9px;
+    }
+
+    .flag-wrapper {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+    }
+
+    .flag {
+        font-size: 28px;
+    }
+
+    .product-info h3 {
+        font-size: 14px;
+    }
+
+    .product-info p {
+        font-size: 10px;
+    }
+
+    .price {
+        font-size: 16px;
+    }
+
+    .buy-button {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .nav-button {
+        padding: 3px 10px;
+        font-size: 11px;
+    }
+}
