@@ -1,172 +1,339 @@
 
 const tg = window.Telegram.WebApp;
 
-// Подготовка Telegram Mini App
 tg.ready();
 tg.expand();
 
-// =========================
-// ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ
-// =========================
+// НАСТРОЙКИ
 
-const user = tg.initDataUnsafe.user;
+const SUPPORT = "@r_rserr";
+const SELLER = "@r_rserr";
+const REVIEWS = "@huskar_repa";
 
-const usernameElement = document.getElementById("username");
-const avatarElement = document.getElementById("avatar");
-
-if (user) {
-    usernameElement.textContent = user.username
-        ? "@" + user.username
-        : user.first_name;
-
-    if (user.photo_url) {
-        avatarElement.src = user.photo_url;
-    }
-} else {
-    usernameElement.textContent = "@demo_user";
-}
-
-// =========================
-// ТЕСТОВЫЕ ТОВАРЫ
-// =========================
+// ДЕМО-ДАННЫЕ
 
 const products = [
     {
         id: 1,
-        country: "USA",
-        flag: "🇺🇸",
-        stock: 12,
-        time: "7 дней",
-        price: 199
+        title: "Цифровой товар #1",
+        country: "Украина",
+        code: "+380",
+        description: "Цифровой продукт",
+        price: 15,
+        popular: true,
+        icon: "🇺🇦"
     },
 
     {
         id: 2,
-        country: "Germany",
-        flag: "🇩🇪",
-        stock: 8,
-        time: "14 дней",
-        price: 249
+        title: "Цифровой товар #2",
+        country: "США",
+        code: "+1",
+        description: "Цифровой продукт",
+        price: 25,
+        popular: true,
+        icon: "🇺🇸"
     },
 
     {
         id: 3,
-        country: "Ukraine",
-        flag: "🇺🇦",
-        stock: 5,
-        time: "3 дня",
-        price: 149
+        title: "Цифровой товар #3",
+        country: "Германия",
+        code: "+49",
+        description: "Цифровой продукт",
+        price: 20,
+        popular: false,
+        icon: "🇩🇪"
     },
 
     {
         id: 4,
-        country: "France",
-        flag: "🇫🇷",
-        stock: 0,
-        time: "30 дней",
-        price: 299
+        title: "Цифровой товар #4",
+        country: "Франция",
+        code: "+33",
+        description: "Цифровой продукт",
+        price: 30,
+        popular: false,
+        icon: "🇫🇷"
     }
 ];
 
-// =========================
-// ОТОБРАЖЕНИЕ КАТАЛОГА
-// =========================
+// ДЕМО-ИСТОРИЯ
 
-const productsContainer = document.getElementById("products");
+const history = [
+    {
+        title: "Цифровой товар #1",
+        price: 15,
+        date: "28.12.2026"
+    }
+];
 
-function renderProducts() {
+// ДЕМО-РОЗЫГРЫШИ
 
-    productsContainer.innerHTML = "";
+const giveaways = [
+    {
+        title: "Розыгрыш цифрового товара",
+        prize: "Цифровой приз",
+        description: "Участвуй в розыгрыше и получи шанс выиграть приз."
+    },
 
-    products.forEach(product => {
+    {
+        title: "Большой розыгрыш GT Shop",
+        prize: "Специальный приз",
+        description: "Следи за обновлениями магазина и участвуй."
+    }
+];
 
+// ПОЛЬЗОВАТЕЛЬ TELEGRAM
+
+const user = tg.initDataUnsafe?.user;
+
+if (user) {
+    const name = user.username
+        ? "@" + user.username
+        : user.first_name;
+
+    document.getElementById("userName").textContent = name;
+    document.getElementById("profileName").textContent = name;
+
+    if (user.photo_url) {
+        document.getElementById("userAvatar").src = user.photo_url;
+        document.getElementById("profileAvatar").src = user.photo_url;
+    }
+}
+
+// ССЫЛКА ПРИГЛАШЕНИЯ
+
+const userId = user?.id || 123456;
+
+const referralLink =
+    "https://t.me/YOUR_BOT?start=" + userId;
+
+document.getElementById("referralLink").textContent = referralLink;
+
+// СТАТИСТИКА
+
+document.getElementById("soldCount").textContent = "1250";
+document.getElementById("usersCount").textContent = "850";
+
+// РЕНДЕР ТОВАРОВ
+
+function renderProducts(list, containerId) {
+    const container = document.getElementById(containerId);
+
+    container.innerHTML = "";
+
+    list.forEach(product => {
         const card = document.createElement("div");
 
-        card.className = "product";
+        card.className = "product-card";
 
         card.innerHTML = `
-            <div class="flag-wrapper">
-                <span class="flag">
-                    ${product.flag}
-                </span>
+            <div class="product-image">
+                ${product.icon}
             </div>
 
-            <div class="product-info">
+            <div class="product-title">
+                ${product.title}
+            </div>
 
-                <h3>${product.country}</h3>
-
-                <p class="stock">
-                    ${product.stock > 0
-                        ? "● В наличии: " + product.stock
-                        : "● Нет в наличии"}
-                </p>
-
-                <p>
-                    ◷ Отлёжка: ${product.time}
-                </p>
-
+            <div class="product-description">
+                ${product.country}
             </div>
 
             <div class="product-price">
-
-                <div class="price">
-                    ${product.price} ₽
-                </div>
-
-                <button
-                    class="buy-button"
-                    ${product.stock === 0 ? "disabled" : ""}
-                    onclick="buyProduct(${product.id})"
-                >
-                    ${product.stock > 0 ? "Купить" : "Нет"}
-                </button>
-
+                $${product.price}
             </div>
+
+            <button class="main-btn"
+                onclick="openProduct(${product.id})">
+                Подробнее
+            </button>
         `;
 
-        productsContainer.appendChild(card);
-
+        container.appendChild(card);
     });
 }
 
-// Запускаем создание карточек
-renderProducts();
+// ПОПУЛЯРНЫЕ
 
-// =========================
-// КНОПКИ
-// =========================
+renderProducts(
+    products.filter(product => product.popular),
+    "popularProducts"
+);
 
-function buyProduct(id) {
+// ВСЕ ТОВАРЫ
 
+renderProducts(
+    products,
+    "allProducts"
+);
+
+// ОТКРЫТИЕ ТОВАРА
+
+function openProduct(id) {
     const product = products.find(item => item.id === id);
 
-    if (!product) {
-        return;
+    if (!product) return;
+
+    document.getElementById("productDetails").innerHTML = `
+        <div class="product-detail">
+
+            <div class="detail-image">
+                ${product.icon}
+            </div>
+
+            <h2>${product.title}</h2>
+
+            <p>${product.description}</p>
+
+            <div class="detail-row">
+                <span>Страна</span>
+                <span>${product.country}</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Код страны</span>
+                <span>${product.code}</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Категория</span>
+                <span>Цифровой товар</span>
+            </div>
+
+            <div class="detail-price">
+                $${product.price}
+            </div>
+
+            <button class="main-btn" onclick="openSeller()">
+                Связаться с продавцом
+            </button>
+
+        </div>
+    `;
+
+    showPage("productPage");
+}
+
+// ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ
+
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll(".bottom-nav button").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    if (pageId === "friendsPage") {
+        document.getElementById("friendsNav").classList.add("active");
     }
 
-    alert(
-        "Вы выбрали: " + product.country +
-        "\nЦена: " + product.price + " ₽" +
-        "\nОтлёжка: " + product.time
-    );
+    if (pageId === "profilePage") {
+        document.getElementById("profileNav").classList.add("active");
+    }
+
+    if (pageId === "giveawaysPage") {
+        document.getElementById("giveawaysNav").classList.add("active");
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
+
+// TELEGRAM ССЫЛКИ
 
 function openSupport() {
-    window.open("https://t.me/YOUR_SUPPORT");
+    window.open("https://t.me/" + SUPPORT.replace("@", ""), "_blank");
 }
 
-function showAllProducts() {
-    alert("Полный каталог");
+function openSeller() {
+    window.open("https://t.me/" + SELLER.replace("@", ""), "_blank");
 }
 
-function openHome() {
-    alert("Главная");
+function openReviews() {
+    window.open("https://t.me/" + REVIEWS.replace("@", ""), "_blank");
 }
 
-function openCart() {
-    alert("Корзина");
+// КОПИРОВАНИЕ РЕФЕРАЛЬНОЙ ССЫЛКИ
+
+function copyReferral() {
+    const link = referralLink;
+
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(link).then(() => {
+            alert("Ссылка скопирована!");
+        });
+    } else {
+        alert(link);
+    }
 }
 
-function openHistory() {
-    alert("История заказов");
+// ВЫВОД СРЕДСТВ
+
+function withdraw() {
+    alert("Вывод средств будет доступен после подключения сервера.");
 }
+
+// ИСТОРИЯ
+
+function renderHistory() {
+    const container = document.getElementById("historyList");
+
+    container.innerHTML = "";
+
+    history.forEach(item => {
+        const card = document.createElement("div");
+
+        card.className = "history-item";
+
+        card.innerHTML = `
+            <h3>${item.title}</h3>
+            <p>Дата покупки: ${item.date}</p>
+            <span>$${item.price}</span>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+renderHistory();
+
+// РОЗЫГРЫШИ
+
+function renderGiveaways() {
+    const container = document.getElementById("giveawaysList");
+
+    container.innerHTML = "";
+
+    giveaways.forEach(item => {
+        const card = document.createElement("div");
+
+        card.className = "giveaway-card";
+
+        card.innerHTML = `
+            <div class="giveaway-icon">🎁</div>
+
+            <h3>${item.title}</h3>
+
+            <p>Приз: ${item.prize}</p>
+
+            <p>${item.description}</p>
+
+            <button class="main-btn"
+                onclick="alert('Участие будет доступно после подключения сервера.')">
+                Участвовать
+            </button>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+renderGiveaways();
