@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -13,114 +14,260 @@
 
 <body>
 
-    <!-- Фоновый дизайн -->
-    <div class="background">
-        <div class="background-shape shape-one"></div>
-        <div class="background-shape shape-two"></div>
+<div class="app">
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <div class="logo">GT <span>SHOP</span></div>
+
+        <button class="support-btn" onclick="openSupport()">
+            <img src="support.png" alt="Поддержка">
+        </button>
+    </header>
+
+    <!-- USER -->
+
+    <div class="user-info">
+        <img id="userAvatar" src="default-avatar.png" alt="Avatar">
+
+        <div>
+            <div class="user-name" id="userName">Пользователь</div>
+            <div class="user-status">Добро пожаловать в GT Shop</div>
+        </div>
     </div>
 
-    <!-- Основное приложение -->
-    <main class="app">
+    <!-- HOME -->
 
-        <!-- Верхняя панель -->
-        <header class="header">
+    <section id="homePage" class="page active">
 
-            <div class="logo">
-                <span>GT</span> SHOP
-            </div>
+        <div class="banner">
+            <div class="banner-content">
+                <span class="banner-label">GT SHOP</span>
 
-            <button class="support" onclick="openSupport()">
-                <img src="support.png" alt="Поддержка">
-            </button>
+                <h1>Цифровой<br>магазин</h1>
 
-        </header>
+                <p>Выбирай товары и связывайся с продавцом</p>
 
-        <!-- Профиль пользователя -->
-        <section class="profile">
-
-            <div class="avatar-wrapper">
-                <img
-                    id="avatar"
-                    src="default-avatar.png"
-                    alt="Аватар"
-                >
-            </div>
-
-            <div class="profile-info">
-
-                <p class="profile-label">
-                    Ваш профиль
-                </p>
-
-                <h2 id="username">
-                    Загрузка...
-                </h2>
-
-                <div class="online">
-                    <span class="online-dot"></span>
-                    Онлайн
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- Каталог -->
-        <section class="catalog">
-
-            <div class="catalog-header">
-
-                <h2>
-                    Доступные аккаунты
-                </h2>
-
-                <button
-                    class="all-products"
-                    onclick="showAllProducts()"
-                >
-                    Все товары
-                    <span>›</span>
+                <button class="main-btn" onclick="showPage('catalogPage')">
+                    Перейти в каталог
                 </button>
+            </div>
+        </div>
 
+        <div class="section-header">
+            <h2>Популярное</h2>
+
+            <button class="text-btn" onclick="showPage('catalogPage')">
+                Все товары
+            </button>
+        </div>
+
+        <div class="products" id="popularProducts"></div>
+
+    </section>
+
+    <!-- CATALOG -->
+
+    <section id="catalogPage" class="page">
+
+        <div class="section-header">
+            <h2>Все товары</h2>
+        </div>
+
+        <div class="products" id="allProducts"></div>
+
+    </section>
+
+    <!-- PRODUCT DETAILS -->
+
+    <section id="productPage" class="page">
+
+        <button class="back-btn" onclick="showPage('catalogPage')">
+            ← Назад
+        </button>
+
+        <div id="productDetails"></div>
+
+    </section>
+
+    <!-- PROFILE -->
+
+    <section id="profilePage" class="page">
+
+        <div class="profile-card">
+
+            <img id="profileAvatar" src="default-avatar.png" alt="Avatar">
+
+            <h2 id="profileName">Пользователь</h2>
+
+            <p>Профиль GT Shop</p>
+
+        </div>
+
+        <div class="profile-buttons">
+
+            <button onclick="showPage('reviewsPage')">
+                Отзывы
+            </button>
+
+            <button onclick="showPage('infoPage')">
+                Информация
+            </button>
+
+            <button onclick="showPage('historyPage')">
+                История
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- REVIEWS -->
+
+    <section id="reviewsPage" class="page">
+
+        <button class="back-btn" onclick="showPage('profilePage')">
+            ← Назад
+        </button>
+
+        <h2>Отзывы</h2>
+
+        <div class="info-card">
+            <h3>Отзывы покупателей</h3>
+
+            <p>Посмотреть отзывы о магазине в нашем Telegram-канале.</p>
+
+            <button class="main-btn" onclick="openReviews()">
+                Открыть отзывы
+            </button>
+        </div>
+
+    </section>
+
+    <!-- SHOP INFO -->
+
+    <section id="infoPage" class="page">
+
+        <button class="back-btn" onclick="showPage('profilePage')">
+            ← Назад
+        </button>
+
+        <h2>Информация</h2>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <span>Продано товаров</span>
+                <h2 id="soldCount">0</h2>
             </div>
 
-            <!-- Сюда JavaScript добавит товары -->
-            <div class="products" id="products"></div>
+            <div class="stat-card">
+                <span>Пользователей</span>
+                <h2 id="usersCount">0</h2>
+            </div>
 
-        </section>
+        </div>
 
-        <!-- Нижняя навигация -->
-        <nav class="bottom-nav">
+        <div class="info-card">
+            <h3>GT Shop</h3>
+            <p>Магазин цифровых товаров.</p>
+        </div>
 
-            <button class="nav-button active" onclick="openHome()">
+    </section>
 
-                <span class="nav-icon">⌂</span>
+    <!-- PURCHASE HISTORY -->
 
-                <span>Главная</span>
+    <section id="historyPage" class="page">
 
+        <button class="back-btn" onclick="showPage('profilePage')">
+            ← Назад
+        </button>
+
+        <h2>История покупок</h2>
+
+        <div id="historyList"></div>
+
+    </section>
+
+    <!-- FRIENDS / REFERRALS -->
+
+    <section id="friendsPage" class="page">
+
+        <h2>Друзья</h2>
+
+        <div class="referral-card">
+
+            <span class="small-label">Реферальный баланс</span>
+
+            <h1 id="referralBalance">$0.00</h1>
+
+            <p>Получай 5% с покупок приглашённых пользователей.</p>
+
+        </div>
+
+        <div class="info-card">
+
+            <h3>Твоя ссылка</h3>
+
+            <div class="referral-link" id="referralLink">
+                Загрузка...
+            </div>
+
+            <button class="main-btn" onclick="copyReferral()">
+                Скопировать ссылку
             </button>
 
-            <button class="nav-button" onclick="openCart()">
+        </div>
 
-                <span class="nav-icon">🛒</span>
+        <div class="info-card">
 
-                <span>Корзина</span>
+            <h3>Вывод средств</h3>
 
+            <p>Минимальная сумма вывода — $20.</p>
+
+            <button class="main-btn" onclick="withdraw()">
+                Вывести деньги
             </button>
 
-            <button class="nav-button" onclick="openHistory()">
+        </div>
 
-                <span class="nav-icon">◷</span>
+    </section>
 
-                <span>История</span>
+    <!-- GIVEAWAYS -->
 
-            </button>
+    <section id="giveawaysPage" class="page">
 
-        </nav>
+        <h2>Розыгрыши</h2>
 
-    </main>
+        <div id="giveawaysList"></div>
 
-    <script src="script.js"></script>
+    </section>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <button onclick="showPage('friendsPage')" id="friendsNav">
+        <span class="nav-icon">♧</span>
+        <span>Друзья</span>
+    </button>
+
+    <button onclick="showPage('profilePage')" id="profileNav">
+        <span class="nav-icon">♙</span>
+        <span>Профиль</span>
+    </button>
+
+    <button onclick="showPage('giveawaysPage')" id="giveawaysNav">
+        <span class="nav-icon">🎁</span>
+        <span>Розыгрыши</span>
+    </button>
+
+</nav>
+
+<script src="script.js"></script>
 
 </body>
 </html>
