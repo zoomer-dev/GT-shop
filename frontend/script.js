@@ -6,59 +6,64 @@ tg.expand();
 
 // НАСТРОЙКИ
 
-const SUPPORT = "@r_rserr";
-const SELLER = "@r_rserr";
-const REVIEWS = "@huskar_repa";
+const SUPPORT = "YOUR_SUPPORT";
+const SELLER = "YOUR_SELLER";
+const REVIEWS = "YOUR_REVIEWS";
+const BOT_USERNAME = "YOUR_BOT";
 
-// ДЕМО-ДАННЫЕ
+// ТОВАРЫ
 
 const products = [
     {
         id: 1,
         title: "Цифровой товар #1",
         country: "Украина",
-        code: "+380",
+        countryCode: "+380",
+        sku: "UA48271",
         description: "Цифровой продукт",
         price: 15,
         popular: true,
-        icon: "🇺🇦"
+        flag: "🇺🇦"
     },
 
     {
         id: 2,
         title: "Цифровой товар #2",
         country: "США",
-        code: "+1",
+        countryCode: "+1",
+        sku: "US58321",
         description: "Цифровой продукт",
         price: 25,
         popular: true,
-        icon: "🇺🇸"
+        flag: "🇺🇸"
     },
 
     {
         id: 3,
         title: "Цифровой товар #3",
         country: "Германия",
-        code: "+49",
+        countryCode: "+49",
+        sku: "DE39142",
         description: "Цифровой продукт",
         price: 20,
         popular: false,
-        icon: "🇩🇪"
+        flag: "🇩🇪"
     },
 
     {
         id: 4,
         title: "Цифровой товар #4",
         country: "Франция",
-        code: "+33",
+        countryCode: "+33",
+        sku: "FR48271",
         description: "Цифровой продукт",
         price: 30,
         popular: false,
-        icon: "🇫🇷"
+        flag: "🇫🇷"
     }
 ];
 
-// ДЕМО-ИСТОРИЯ
+// ТЕСТОВАЯ ИСТОРИЯ
 
 const history = [
     {
@@ -68,23 +73,23 @@ const history = [
     }
 ];
 
-// ДЕМО-РОЗЫГРЫШИ
+// ТЕСТОВЫЕ РОЗЫГРЫШИ
 
 const giveaways = [
     {
-        title: "Розыгрыш цифрового товара",
-        prize: "Цифровой приз",
-        description: "Участвуй в розыгрыше и получи шанс выиграть приз."
+        title: "Розыгрыш GT Shop",
+        prize: "Специальный приз",
+        description: "Участвуй и получи шанс выиграть приз."
     },
 
     {
-        title: "Большой розыгрыш GT Shop",
-        prize: "Специальный приз",
-        description: "Следи за обновлениями магазина и участвуй."
+        title: "Большой розыгрыш",
+        prize: "Цифровой приз",
+        description: "Следи за обновлениями магазина."
     }
 ];
 
-// ПОЛЬЗОВАТЕЛЬ TELEGRAM
+// TELEGRAM USER
 
 const user = tg.initDataUnsafe?.user;
 
@@ -102,21 +107,21 @@ if (user) {
     }
 }
 
-// ССЫЛКА ПРИГЛАШЕНИЯ
+// РЕФЕРАЛЬНАЯ ССЫЛКА
 
 const userId = user?.id || 123456;
 
 const referralLink =
-    "https://t.me/YOUR_BOT?start=" + userId;
+    "https://t.me/" + BOT_USERNAME + "?start=" + userId;
 
 document.getElementById("referralLink").textContent = referralLink;
 
-// СТАТИСТИКА
+// ТЕСТОВАЯ СТАТИСТИКА
 
 document.getElementById("soldCount").textContent = "1250";
 document.getElementById("usersCount").textContent = "850";
 
-// РЕНДЕР ТОВАРОВ
+// КАРТОЧКИ ТОВАРОВ
 
 function renderProducts(list, containerId) {
     const container = document.getElementById(containerId);
@@ -130,7 +135,7 @@ function renderProducts(list, containerId) {
 
         card.innerHTML = `
             <div class="product-image">
-                ${product.icon}
+                <span class="product-flag">${product.flag}</span>
             </div>
 
             <div class="product-title">
@@ -145,9 +150,8 @@ function renderProducts(list, containerId) {
                 $${product.price}
             </div>
 
-            <button class="main-btn"
-                onclick="openProduct(${product.id})">
-                Подробнее
+            <button class="main-btn" onclick="openProduct(${product.id})">
+                Купить
             </button>
         `;
 
@@ -155,21 +159,21 @@ function renderProducts(list, containerId) {
     });
 }
 
-// ПОПУЛЯРНЫЕ
+// ПОПУЛЯРНЫЕ ТОВАРЫ
 
 renderProducts(
     products.filter(product => product.popular),
     "popularProducts"
 );
 
-// ВСЕ ТОВАРЫ
+// ПОЛНЫЙ КАТАЛОГ
 
 renderProducts(
     products,
     "allProducts"
 );
 
-// ОТКРЫТИЕ ТОВАРА
+// СТРАНИЦА ТОВАРА
 
 function openProduct(id) {
     const product = products.find(item => item.id === id);
@@ -180,7 +184,7 @@ function openProduct(id) {
         <div class="product-detail">
 
             <div class="detail-image">
-                ${product.icon}
+                <span class="product-flag">${product.flag}</span>
             </div>
 
             <h2>${product.title}</h2>
@@ -194,12 +198,23 @@ function openProduct(id) {
 
             <div class="detail-row">
                 <span>Код страны</span>
-                <span>${product.code}</span>
+                <span>${product.countryCode}</span>
             </div>
 
             <div class="detail-row">
                 <span>Категория</span>
                 <span>Цифровой товар</span>
+            </div>
+
+            <div class="product-code">
+                ${product.sku}
+            </div>
+
+            <div class="code-explanation">
+                <p>
+                    При обращении к продавцу укажите этот номер,
+                    чтобы мы могли быстрее найти нужный товар.
+                </p>
             </div>
 
             <div class="detail-price">
@@ -223,7 +238,11 @@ function showPage(pageId) {
         page.classList.remove("active");
     });
 
-    document.getElementById(pageId).classList.add("active");
+    const page = document.getElementById(pageId);
+
+    if (page) {
+        page.classList.add("active");
+    }
 
     document.querySelectorAll(".bottom-nav button").forEach(button => {
         button.classList.remove("active");
@@ -250,35 +269,42 @@ function showPage(pageId) {
 // TELEGRAM ССЫЛКИ
 
 function openSupport() {
-    window.open("https://t.me/" + SUPPORT.replace("@", ""), "_blank");
+    window.open(
+        "https://t.me/" + SUPPORT.replace("@", ""),
+        "_blank"
+    );
 }
 
 function openSeller() {
-    window.open("https://t.me/" + SELLER.replace("@", ""), "_blank");
+    window.open(
+        "https://t.me/" + SELLER.replace("@", ""),
+        "_blank"
+    );
 }
 
 function openReviews() {
-    window.open("https://t.me/" + REVIEWS.replace("@", ""), "_blank");
+    window.open(
+        "https://t.me/" + REVIEWS.replace("@", ""),
+        "_blank"
+    );
 }
 
-// КОПИРОВАНИЕ РЕФЕРАЛЬНОЙ ССЫЛКИ
+// КОПИРОВАНИЕ ССЫЛКИ
 
 function copyReferral() {
-    const link = referralLink;
-
-    if (navigator.clipboard) {
-        navigator.clipboard.writeText(link).then(() => {
+    navigator.clipboard.writeText(referralLink)
+        .then(() => {
             alert("Ссылка скопирована!");
+        })
+        .catch(() => {
+            alert("Скопируй ссылку вручную: " + referralLink);
         });
-    } else {
-        alert(link);
-    }
 }
 
-// ВЫВОД СРЕДСТВ
+// ВЫВОД
 
 function withdraw() {
-    alert("Вывод средств будет доступен после подключения сервера.");
+    alert("Вывод средств будет доступен после подключения backend.");
 }
 
 // ИСТОРИЯ
@@ -327,7 +353,7 @@ function renderGiveaways() {
             <p>${item.description}</p>
 
             <button class="main-btn"
-                onclick="alert('Участие будет доступно после подключения сервера.')">
+                onclick="alert('Участие будет доступно после подключения backend.')">
                 Участвовать
             </button>
         `;
